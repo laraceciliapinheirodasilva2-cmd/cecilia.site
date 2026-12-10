@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enredo - Coraline</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<img id="gatinho" src="gato-cursor.png" alt="Gatinho">
+
+<script>
+const gatinho = document.getElementById("gatinho");
+
+document.addEventListener("mousemove", function(event) {
+    gatinho.style.left = (event.clientX + 15) + "px";
+    gatinho.style.top = (event.clientY + 15) + "px";
+});
+</script>
+
+<body>
+
+    <section class="cabecalho-enredo">
+        <h2>Coraline e o Mundo Secreto</h2>
+    </section>
+
+    <hr>
+
+    <nav>
+        <ul>
+            <li><a href="laraindex.html">Página Inicial</a></li>
+            <li><a href="enredo.html">Enredo</a></li>
+            <li><a href="teorias.html">Teorias</a></li>
+            <li><a href="personagens.html">Personagens</a></li>
+            <li><a href="curiosidades.html">Curiosidades</a></li>
+        </ul>
+    </nav>
+
+    <hr>
+
+
+<img src="chave.png" id="chave" alt="Chave secreta"
+onclick="tocarMusica()">
+
+<p class="aviso-chave">↑ Clique na chave para tocar a música! ♡</p>
+
+<audio id="musica" loop>
+    <source src="musica-leve.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById("musica");
+
+function recuperarMusica() {
+    const estavaTocando = sessionStorage.getItem("musicaTocando");
+    const posicao = sessionStorage.getItem("posicaoMusica");
+
+    if (posicao !== null) {
+        musica.currentTime = Number(posicao);
+    }
+
+    if (estavaTocando === "sim") {
+        musica.play().catch(() => {});
+    }
+}
+
+if (musica.readyState >= 1) {
+    recuperarMusica();
+} else {
+    musica.addEventListener("loadedmetadata", recuperarMusica, { once: true });
+}
+
+function tocarMusica() {
+    sessionStorage.setItem("musicaTocando", "sim");
+    musica.play();
+}
+
+musica.addEventListener("timeupdate", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+
+window.addEventListener("pagehide", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+</script>
+
+
+
+    <main class="pagina-enredo">
+
+        <div class="titulo-completo">
+            <div class="linha-titulo"></div>
+
+            <h1>ENREDO</h1>
+
+            <div class="linha-titulo"></div>
+        </div>
+
+        <div class="enfeites-enredo">
+
+            <a href="https://www.youtube.com/results?search_query=Coraline+trailer+oficial" target="_blank" class="link-televisao">
+    <img src="tv.png" alt="Televisão Coraline">
+</a>
+       <a href="https://mail.google.com/mail/?view=cm&fs=1&to=laraceciliapinheirodasilva2@gmail.com"
+   target="_blank"
+   class="link-envelope">
+    <img src="Envelope artesanal com selo azul.png" alt="Enviar e-mail">
+</a>
+
+        </div>
+
+        <div class="conteudo-enredo">
+
+            <div class="texto-enredo">
+
+                <h2>Um mundo além da pequena porta...</h2>
+
+                <p>
+                    A história de Coraline gira em torno de uma garota
+                    curiosa e entediada chamada Coraline Jones, que se
+                    muda com seus pais para um casarão antigo e dividido
+                    em apartamentos chamado Palácio Corá-Rosa.
+                </p>
+
+                <p>
+                    Enquanto explora sua nova casa, Coraline encontra
+                    uma pequena porta misteriosa. Ao atravessá-la,
+                    descobre um mundo aparentemente perfeito, onde
+                    encontra versões diferentes de seus pais e de
+                    outras pessoas que conhece.
+                </p>
+
+                <p>
+                    Porém, esse lugar esconde um segredo assustador.
+                    Sua Outra Mãe deseja que Coraline permaneça ali
+                    para sempre, e a garota precisa encontrar coragem
+                    e inteligência para salvar a si mesma e sua família.
+                </p>
+
+            </div>
+
+            <img src="imagens.png"
+                 alt="Coraline olhando para trás"
+                 class="imagem-coraline">
+
+        </div>
+
+        <div class="linha-final"></div>
+
+    </main>
+
+</body>
+</html>
+

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+ <meta charset="UTF-8">
+ <title>Pagina inicial</title>
+<link rel="stylesheet " type="text/css" href="style.css">
+ </head>
+
+<img id="gatinho" src="gato-cursor.png" alt="Gatinho">
+
+<script>
+const gatinho = document.getElementById("gatinho");
+
+document.addEventListener("mousemove", function(event) {
+    gatinho.style.left = (event.clientX + 15) + "px";
+    gatinho.style.top = (event.clientY + 15) + "px";
+});
+</script>
+
+<body>
+ <h1 class="titulo-teorias">Teorias</h1>
+ <hr>
+
+<nav>
+    <ul>
+        <li><a href="laraindex.html">Página Inicial</a></li>
+        <li><a href="enredo.html">Enredo</a></li>
+        <li><a href="teorias.html">Teorias</a></li>
+        <li><a href="personagens.html">Personagens</a></li>
+        <li><a href="curiosidades.html">Curiosidades</a></li>
+    </ul>
+</nav>
+
+<hr>
+
+
+<img src="chave.png" id="chave" alt="Chave secreta"
+onclick="tocarMusica()">
+
+<p class="aviso-chave">↑ Clique na chave para tocar a música! ♡</p>
+
+<audio id="musica" loop>
+    <source src="musica-leve.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById("musica");
+
+function recuperarMusica() {
+    const estavaTocando = sessionStorage.getItem("musicaTocando");
+    const posicao = sessionStorage.getItem("posicaoMusica");
+
+    if (posicao !== null) {
+        musica.currentTime = Number(posicao);
+    }
+
+    if (estavaTocando === "sim") {
+        musica.play().catch(() => {});
+    }
+}
+
+if (musica.readyState >= 1) {
+    recuperarMusica();
+} else {
+    musica.addEventListener("loadedmetadata", recuperarMusica, { once: true });
+}
+
+function tocarMusica() {
+    sessionStorage.setItem("musicaTocando", "sim");
+    musica.play();
+}
+
+musica.addEventListener("timeupdate", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+
+window.addEventListener("pagehide", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+</script>
+
+
+
+<section class="teoria">
+ <img src="boneca.png" width="300" height="300" controls>
+
+ <p>
+ Quando Coraline recebe a boneca parecida com ela. A teoria diz que a boneca servia para a Outra Mãe observá-la. A própria história chama a boneca de “espiã”.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="botoes.png" width="300" height="300" controls>
+
+ <p>
+ Quando a Outra Mãe oferece uma vida perfeita, mas exige que Coraline aceite os botões. Essa cena representa a armadilha.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="crianças.png" width="300" height="300" controls>
+
+ <p>
+ Coraline encontra as almas das três crianças presas no outro mundo. Elas sugerem que a Outra Mãe já enganou outras crianças antes.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="poço.png" width="300" height="300" controls>
+
+ <p>
+ Uma teoria diz que o poço seria uma passagem ou ligação com o mundo da Beldam. Por isso Coraline joga a chave lá, tentando impedir que a criatura volte.
+ </p>
+</section>
+
+</body>
+</html>

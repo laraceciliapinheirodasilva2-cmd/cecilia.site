@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+ <meta charset="UTF-8">
+ <title>Personagens</title>
+ <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<img id="gatinho" src="gato-cursor.png" alt="Gatinho">
+
+<script>
+const gatinho = document.getElementById("gatinho");
+
+document.addEventListener("mousemove", function(event) {
+    gatinho.style.left = (event.clientX + 15) + "px";
+    gatinho.style.top = (event.clientY + 15) + "px";
+});
+</script>
+
+<body>
+
+ <h1 class="titulo-personagens">Personagens e um pouco sobre eles</h1>
+ <hr>
+
+<nav>
+    <ul>
+        <li><a href="laraindex.html">Página Inicial</a></li>
+        <li><a href="enredo.html">Enredo</a></li>
+        <li><a href="teorias.html">Teorias</a></li>
+        <li><a href="personagens.html">Personagens</a></li>
+        <li><a href="curiosidades.html">Curiosidades</a></li>
+    </ul>
+</nav>
+
+<hr>
+
+
+
+<img src="chave.png" id="chave" alt="Chave secreta"
+onclick="tocarMusica()">
+
+<p class="aviso-chave">↑ Clique na chave para tocar a música! ♡</p>
+
+<audio id="musica" loop>
+    <source src="musica-leve.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById("musica");
+
+function recuperarMusica() {
+    const estavaTocando = sessionStorage.getItem("musicaTocando");
+    const posicao = sessionStorage.getItem("posicaoMusica");
+
+    if (posicao !== null) {
+        musica.currentTime = Number(posicao);
+    }
+
+    if (estavaTocando === "sim") {
+        musica.play().catch(() => {});
+    }
+}
+
+if (musica.readyState >= 1) {
+    recuperarMusica();
+} else {
+    musica.addEventListener("loadedmetadata", recuperarMusica, { once: true });
+}
+
+function tocarMusica() {
+    sessionStorage.setItem("musicaTocando", "sim");
+    musica.play();
+}
+
+musica.addEventListener("timeupdate", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+
+window.addEventListener("pagehide", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+</script>
+
+
+<section class="teoria">
+ <img src="coraline.pg" width="400" height="200">
+
+ <p>
+ Coraline Jones. Protagonista curiosa, corajosa e determinada que se muda para o Palácio Rosa e descobre uma passagem secreta para uma realidade paralela. Na produção do filme, foram criadas 28 marionetes diferentes para ela e mais de 6.300 expressões faciais feitas à mão, além de o famoso cabelo azul ter sido criado apenas para o cinema.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="mae.png" width="400" height="300">
+
+ <p>
+ A Outra Mãe (A Bela Dama / Beldam). Antagonista principal que cria o Outro Mundo para atrair crianças carentes, oferecendo tudo o que elas desejam em troca de costurar botões em seus olhos para roubar suas almas. Sua aparência muda de uma mãe carinhosa para uma criatura esquelética semelhante a uma aranha conforme perde o controle, e na cena em que ela quebra um ovo na tigela, a gema forma o rosto de Jack Skellington, de O Estranho Mundo de Jack.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="wibe.png" width="400" height="300">
+
+ <p>
+ Wybie Lovat (Wyborn). Vizinho excêntrico e neto da dona do Palácio Rosa, que entrega a boneca parecida com Coraline para a garota. O personagem não existe no livro original e foi criado exclusivamente para o filme para que Coraline tivesse com quem conversar em voz alta, evitando o uso excessivo de narração.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="gato.png" width="400" height="300">
+
+ <p>
+ O Gato Preto. Felino sarcástico e misterioso do mundo real que atua como mentor de Coraline e mantém a habilidade de falar apenas quando atravessa para o Outro Mundo. Ele não possui um nome próprio porque afirma que gatos não precisam de nomes para saber quem são.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="pais.png" width="400" height="300">
+
+ <p>
+ Mel e Charlie Jones (Pais Reais). Pais de Coraline que trabalham muito em casa escrevendo catálogos de jardinagem e parecem distantes ou entediantes, mas amam profundamente a filha. No livro e no filme, Charlie é quem cozinha pratos experimentais pouco apetitosos, enquanto Mel detesta sujeira e jardinagem.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="pai.png" width="400" height="200">
+
+ <p>
+ O Outro Pai. Cópia criada pela Bela Dama que toca piano, canta e adora jardinagem para agradar Coraline, mas é totalmente controlado por ela. Seus chinelos são uma referência direta ao filme No Limite da Imaginação, também dirigido por Henry Selick.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="azul.png" width="400" height="300">
+
+ <p>
+ Sr. Sergei Alexander Bobinsky. Vizinho russo excêntrico e acrobata aposentado que vive no sótão treinando um circo de camundongos saltadores. Ele usa no peito uma medalha real de herói russo concedida aos trabalhadores que atuaram na limpeza do desastre nuclear de Chernobyl em 1986, o que explica sua pele azulada e postura incomum.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="vea.png" width="400" height="200">
+
+ <p>
+ Srta. April Spink e Srta. Miriam Forcible. Duas atrizes aposentadas que moram no porão com vários cães terrier escoceses e leem folhas de chá para prever o futuro de Coraline. Durante a apresentação teatral delas no Outro Mundo, as duas recitam versos da peça Hamlet, de William Shakespeare.
+ </p>
+</section>
+
+<section class="teoria">
+ <img src="crianças.png" width="400" height="200">
+
+ <p>
+ As Três Crianças Fantasmas. Vítimas antigas da Bela Dama que tiveram suas almas aprisionadas atrás de um espelho após aceitarem os olhos de botão. Quando Coraline liberta suas almas no céu noturno, o fundo estrelado faz uma homenagem direta à pintura A Noite Estrelada, de Vincent van Gogh.
+ </p>
+</section>
+
+</body>
+</html>

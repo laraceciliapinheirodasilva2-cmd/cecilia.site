@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+ <meta charset="UTF-8">
+ <title>Pagina inicial</title>
+<link rel="stylesheet " type="text/css" href="style.css">
+
+</head>
+
+<body>
+
+<img id="gatinho" src="gato-cursor.png" alt="Gatinho">
+
+<script>
+const gatinho = document.getElementById("gatinho");
+
+document.addEventListener("mousemove", function(event) {
+    gatinho.style.left = (event.clientX + 15) + "px";
+    gatinho.style.top = (event.clientY + 15) + "px";
+});
+</script>
+
+<section>
+<div style="text-align: center;">
+<p><h2>Coraline e o Mundo Secreto</h2></p>
+</div>
+</section>
+<hr>
+
+<nav>
+    <ul>
+        <li><a href="laraindex.html">Página Inicial</a></li>
+        <li><a href="enredo.html">Enredo</a></li>
+        <li><a href="teorias.html">Teorias</a></li>
+        <li><a href="personagens.html">Personagens</a></li>
+        <li><a href="curiosidades.html">Curiosidades</a></li>
+    </ul>
+</nav>
+
+<hr>
+
+
+
+
+<img src="chave.png" id="chave" alt="Chave secreta"
+onclick="tocarMusica()">
+
+<p class="aviso-chave">↑ Clique na chave para tocar a música! ♡</p>
+
+<audio id="musica" loop>
+    <source src="musica-leve.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById("musica");
+
+function recuperarMusica() {
+    const estavaTocando = sessionStorage.getItem("musicaTocando");
+    const posicao = sessionStorage.getItem("posicaoMusica");
+
+    if (posicao !== null) {
+        musica.currentTime = Number(posicao);
+    }
+
+    if (estavaTocando === "sim") {
+        musica.play().catch(() => {});
+    }
+}
+
+if (musica.readyState >= 1) {
+    recuperarMusica();
+} else {
+    musica.addEventListener("loadedmetadata", recuperarMusica, { once: true });
+}
+
+function tocarMusica() {
+    sessionStorage.setItem("musicaTocando", "sim");
+    musica.play();
+}
+
+musica.addEventListener("timeupdate", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+
+window.addEventListener("pagehide", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+</script>
+
+<section>
+<p>A história de Coraline gira em torno de uma garota curiosa e entediada chamada Coraline Jones, que se muda com os pais para um casarão antigo e dividido em apartamentos chamado Palácio Corá-Rosa. Sentindo-se negligenciada e entediada pela rotina dos pais, ela explora a nova casa e encontra uma pequena porta misteriosa. </p>
+</section>
+ 
+<section class="midia">
+    <div>
+        <img src="capa.png" alt="Cartaz do filme Coraline">
+    </div>
+
+    <div>
+        <video src="coraline.mp4" controls></video>
+    </div>
+</section>
+<footer>
+    <p>Coraline e o Mundo Secreto</p>
+    <p>Desenvolvido por [Lara Cecilia]</p>
+    <p>Projeto escolar - 2026</p>
+</footer>
+</body>
+</html>

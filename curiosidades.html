@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+ <meta charset="UTF-8">
+ <title>Pagina inicial</title>
+<link rel="stylesheet " type="text/css" href="style.css">
+ </head>
+
+<img id="gatinho" src="gato-cursor.png" alt="Gatinho">
+
+<script>
+const gatinho = document.getElementById("gatinho");
+
+document.addEventListener("mousemove", function(event) {
+    gatinho.style.left = (event.clientX + 15) + "px";
+    gatinho.style.top = (event.clientY + 15) + "px";
+});
+</script>
+
+<body>
+ <h1 class="titulo-curiosidades">Curiosidades</h1>
+<hr>
+<nav>
+    <ul>
+        <li><a href="laraindex.html">Página Inicial</a></li>
+        <li><a href="enredo.html">Enredo</a></li>
+        <li><a href="teorias.html">Teorias</a></li>
+        <li><a href="personagens.html">Personagens</a></li>
+        <li><a href="curiosidades.html">Curiosidades</a></li>
+    </ul>
+</nav>
+
+<hr>
+
+
+
+
+<img src="chave.png" id="chave" alt="Chave secreta"
+onclick="tocarMusica()">
+
+<p class="aviso-chave">↑ Clique na chave para tocar a música! ♡</p>
+
+<audio id="musica" loop>
+    <source src="musica-leve.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById("musica");
+
+function recuperarMusica() {
+    const estavaTocando = sessionStorage.getItem("musicaTocando");
+    const posicao = sessionStorage.getItem("posicaoMusica");
+
+    if (posicao !== null) {
+        musica.currentTime = Number(posicao);
+    }
+
+    if (estavaTocando === "sim") {
+        musica.play().catch(() => {});
+    }
+}
+
+if (musica.readyState >= 1) {
+    recuperarMusica();
+} else {
+    musica.addEventListener("loadedmetadata", recuperarMusica, { once: true });
+}
+
+function tocarMusica() {
+    sessionStorage.setItem("musicaTocando", "sim");
+    musica.play();
+}
+
+musica.addEventListener("timeupdate", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+
+window.addEventListener("pagehide", function() {
+    sessionStorage.setItem("posicaoMusica", musica.currentTime);
+});
+</script>
+
+
+<img id="gatinho" src="gato-cursor.png" alt="Gatinho">
+
+<script>
+const gatinho = document.getElementById("gatinho");
+
+document.addEventListener("mousemove", function(event) {
+    gatinho.style.left = (event.clientX + 15) + "px";
+    gatinho.style.top = (event.clientY + 15) + "px";
+});
+</script>
+
+
+
+<section class="curiosidade">
+    <img src="nome.png" alt="Nome de Coraline">
+
+    <p>
+        <strong>O nome Coraline nasceu de um erro de digitação.</strong>
+        O autor Neil Gaiman originalmente queria chamar a personagem de "Caroline", mas digitou as letras trocadas por acidente e decidiu manter Coraline porque sentiu que parecia o nome de uma pessoa real.
+    </p>
+</section>
+
+<section class="curiosidade">
+    <img src="roupas.png" alt="Roupas dos bonecos">
+
+    <p>
+        <strong>Roupas tricotadas com agulhas minúsculas.</strong>
+        A artista Althea Crome tricotou à mão todas as roupas usadas pelos bonecos em stop-motion usando agulhas do tamanho de fios de cabelo, chegando a fazer até roupas íntimas invisíveis para que o caimento das calças ficasse realista.
+    </p>
+</section>
+
+<section class="curiosidade">
+    <img src="wybie.png" alt="Wybie">
+
+    <p>
+        <strong>Wybie não existe no livro original.</strong>
+        O diretor Henry Selick criou Wyborne "Wybie" Lovat exclusivamente para o filme para que Coraline tivesse com quem conversar em voz alta e evitar o uso excessivo de narração mental.
+    </p>
+</section>
+
+<section class="curiosidade">
+    <img src="nota.png" alt="Nota de dinheiro">
+
+    <p>
+        <strong>O diretor aparece escondido em uma nota de dinheiro.</strong>
+        Na cena em que a empresa de mudanças recebe uma gorjeta do pai de Coraline, o rosto estampado na nota de um dólar é na verdade uma caricatura do próprio diretor Henry Selick.
+    </p>
+</section>
